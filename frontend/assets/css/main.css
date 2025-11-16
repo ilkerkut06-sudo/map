@@ -1,0 +1,177 @@
+/* EvoSmartMap PRO - Main Frontend Styles (Updated Layout) */
+/* Author: Jules */
+
+:root {
+    --primary-bg: #111;
+    --panel-bg: rgba(255, 255, 255, 0.95);
+    --text-color: #333;
+    --text-color-light: #fff;
+    --accent-color: #007bff;
+    --border-color: #ccc;
+    --error-color: #d93025;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text-color);
+    background-color: var(--primary-bg);
+    overflow: hidden;
+}
+
+#map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Updated floating panel style */
+.sidebar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto; /* auto width based on content */
+    max-width: 90%;
+    min-width: 500px;
+    z-index: 10;
+
+    background: var(--panel-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    color: var(--accent-color);
+    font-size: 1.2em;
+}
+
+.sidebar-content {
+    padding: 15px;
+    overflow-y: auto;
+}
+
+h3 {
+    color: #555;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1em;
+    text-align: center;
+}
+
+/* --- Panels --- */
+#search-panel, #info-panel, #poi-panel, #presentation-panel {
+    margin-bottom: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Forms & Buttons --- */
+#parcel-search-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+form input, form button, button {
+    padding: 10px;
+    margin-bottom: 0; /* Removed margin for flex layout */
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--text-color);
+}
+
+form input::placeholder {
+    color: #999;
+}
+
+form button, button {
+    cursor: pointer;
+    background: var(--accent-color);
+    color: var(--text-color-light);
+    border-color: var(--accent-color);
+    transition: background-color 0.3s;
+}
+
+form button:hover, button:hover {
+    background: #0056b3;
+}
+
+/* --- Info Panel --- */
+#parcel-info-content {
+    text-align: center;
+    margin-bottom: 10px;
+}
+#parcel-info-content p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+#parcel-info-content strong {
+    color: #000;
+}
+#info-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#info-panel button {
+    width: 50%;
+    margin-top: 5px;
+}
+
+
+/* --- Login Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 300px;
+    text-align: center;
+}
+
+.error-message {
+    color: var(--error-color);
+    margin-top: 10px;
+    height: 1.2em;
+}
+
+/* --- Mapbox overrides --- */
+.mapboxgl-popup-content {
+    background: var(--panel-bg) !important;
+    color: var(--text-color) !important;
+    border-radius: 5px !important;
+    border: 1px solid var(--border-color) !important;
+}
+.mapboxgl-popup-close-button {
+    color: var(--text-color) !important;
+}
